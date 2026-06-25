@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom palette colors */
+  --color-space-black: #050505;
+  --color-space-gray: #101010;
+  --color-space-card: #151515;
+  --color-gold-cream: #F5F5F5;
+  --color-gold-accent: #D4AF37;
+  --color-gold-soft: #C5A047;
+}
+
+/* Custom keyframes & custom utility classes */
+@layer utilities {
+  .text-glow-gold {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+  }
+  .border-glow-gold {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+  }
+}
+
+/* Continuous starlight background twinkling */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes nebula {
+  0% { transform: scale(1) translate(0px, 0px) rotate(0deg); }
+  33% { transform: scale(1.1) translate(30px, -50px) rotate(120deg); }
+  66% { transform: scale(0.95) translate(-20px, 20px) rotate(240deg); }
+  100% { transform: scale(1) translate(0px, 0px) rotate(360deg); }
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100px) translateX(15px); opacity: 0; }
+}
+
+.star-twinkle {
+  animation: twinkle var(--duration, 3s) ease-in-out infinite;
+}
+
+.nebula-glow {
+  animation: nebula 60s linear infinite;
+}
+
+.particle {
+  animation: float-particle var(--duration, 8s) ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c1c1a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Custom glass card layout */
+.glass-panel {
+  background: rgba(21, 21, 21, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+.glass-panel:hover {
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}

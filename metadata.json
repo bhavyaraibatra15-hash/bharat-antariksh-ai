@@ -1,0 +1,6 @@
+{
+  "name": "Bharat Antariksh AI",
+  "description": "An AI-powered space intelligence platform focusing on India's space ecosystem with advanced multi-agent coordination and tool-calling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
